@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primario: #230c0c;
+    
+    --fondo: #290202; 
+
+    --fondo-sobre: #993f55; 
+    --solapa-sobre: #230c0c; 
+    --cuerpo-sobre: #1d0b0b; 
+    --sombra: rgba(0, 0, 0, 0.2);
+    --texto: #1888c5; 
+    --corazon: #720d1b; 
+}
+
+body {
+    background: var(--fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    height: 100vh;
+}
+
+h1 {
+    font-family: "Marck Script", serif; 
+    text-align: center;
+    font-size: 60px;
+    margin-bottom: 50px;
+    color: #a73c3c;
+}
+
+.contenedor {
+    width: 400px;
+}
+
+.envoltura-sobre {
+    position: relative;
+    background-color: var(--fondo-sobre);
+    box-shadow: 0 0 40px var(--sombra);
+    border-radius: 15px;
+}
+
+.sobre {
+    position: relative;
+    width: 400px;
+    height: 300px;
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    border-top: 180px solid var(--solapa-sobre);
+    border-right: 200px solid transparent;
+    border-left: 200px solid transparent;
+    transform-origin: top;
+    transition: all 0.5s ease-in-out 0.7s;
+    border-radius: 10px;
+}
+
+.solapa-derecha {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    border-bottom-right-radius: 10px;
+    border-top-right-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.solapa-izquierda {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+    background-color: var(--cuerpo-sobre);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.carta {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--primario);
+    text-align: center;
+    box-shadow: 0 0 5px var(--sombra);
+    padding: 20px;
+    border-radius: 10px;
+    transition: transform .5s ease-in-out;
+}
+
+.contenido {
+    font-family: "Gill Sans", Calibri, sans-serif;
+    color: var(--texto);
+    text-align: left;
+    font-size: 12px;
+    border: 3px dotted #763137;
+    padding: 10px;
+    height: 100%;
+    line-height: 14px;
+    cursor: pointer;
+    overflow-Y: scroll;
+    color:#a73c3c;
+}
+
+.corazon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    transform: translate(-50%,0) rotate(45deg);
+    transition: transform 0.5s ease-in-out 1s;
+    z-index: 999;
+    cursor: pointer;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: var(--corazon);
+    border-radius: 100%;
+
+}
+
+.corazon:before {
+    top: -15px;
+}
+
+.corazon:after {
+    right: 15px;
+}
+.abierto .sobre::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.abierto .corazon {
+    transform: rotate(90deg);
+    transition-delay: 0.4s;
+}
+
+/* Estado 1: La carta sube */
+.carta.mostrar-carta {
+    transform: translateY(-250px); /* Ajusté un poco la altura para que se vea mejor */
+    transition: transform 0.5s ease-in-out;
+    z-index: 2; /* Aseguramos que suba sobre la solapa inferior */
+}
+
+/* Estado 2: La carta se agranda y se queda arriba */
+.carta.abierta {
+    /* translateY(-120px): La sube menos (antes era -290px). 
+       Al ser menos negativo, la carta se queda más abajo.
+       scale(1.7): Mantiene el tamaño gigante que te gustó.
+    */
+    transform: translateY(-120px) scale(1.7); 
+    z-index: 10000;
+    transition: transform 0.5s ease-in-out;
+}
+
+/* Estado de cierre */
+.carta.cerrando-carta {
+    transform: translateY(0) scale(1); /* Regresa a su sitio y tamaño original */
+    transition: transform 0.5s ease-in-out;
+    z-index: 2;
+}
+
+.envoltura-sobre.desactivar-sobre .sobre::before {
+    pointer-events: none;
+}
+
+/* AJUSTE PARA CELULARES */
+@media screen and (max-width: 400px) {
+    /* ... tus otros estilos ... */
+
+    .carta.abierta {
+        /* En celular usamos un tamaño más moderado y la subimos un poco más */
+        transform: translateY(-150px) scale(0.9); 
+    }
+}
+
+
+
